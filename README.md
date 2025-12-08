@@ -9,7 +9,7 @@ steps:
   - uses: actions/checkout@v5
 
   - name: Decrypt env
-    uses: glimmer-labs/laravel-env-decrypter@1
+    uses: glimmer-labs/laravel-env-decrypter@v1
     with:
       env_key: ${{ secrets.ENV_KEY }} # Required, your base64-encoded key
       cipher: aes-256-cbc # Optional, default is aes-256-cbc
