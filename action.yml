@@ -1,4 +1,4 @@
-name: Decrypt .env
+name: Laravel .env Decrypter
 description: Decrypt a Laravel `.env.encrypted` file using Node.js crypto.
 author: Haruki1707
 
