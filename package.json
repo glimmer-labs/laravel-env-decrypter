@@ -1,0 +1,24 @@
+{
+  "name": "laravel-env-decrypter",
+  "version": "1.0.0",
+  "description": "GitHub Action that decrypts Laravel encrypted env files using Node.js crypto",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx tests/decrypt.test.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.3",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}
