@@ -2,6 +2,10 @@ name: Decrypt .env
 description: Decrypt a Laravel `.env.encrypted` file using Node.js crypto.
 author: Haruki1707
 
+branding:
+  icon: align-left
+  color: red
+
 inputs:
   env_key:
     description: "Laravel `ENV_KEY` value (include `base64:` prefix)."
