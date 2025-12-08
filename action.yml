@@ -1,0 +1,28 @@
+name: Decrypt .env
+description: Decrypt a Laravel `.env.encrypted` file using Node.js crypto.
+author: Haruki1707
+
+inputs:
+  env_key:
+    description: "Laravel `ENV_KEY` value (include `base64:` prefix)."
+    required: true
+  cipher:
+    description: "Cipher to use (aes-256-cbc default)."
+    required: false
+    default: "aes-256-cbc"
+  encrypted_file:
+    description: "Path to the encrypted JSON file."
+    required: false
+    default: ".env.encrypted"
+  output_file:
+    description: "Path to write the decrypted .env file."
+    required: false
+    default: ".env"
+
+outputs:
+  env_path:
+    description: "Path to the decrypted .env file produced by the action."
+
+runs:
+  using: "node24"
+  main: "dist/index.js"
