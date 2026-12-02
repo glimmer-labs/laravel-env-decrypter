@@ -8,6 +8,15 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # @types/node must match the runtime (node24), and TypeScript majors must wait
+    # for typescript-eslint to widen its peer range (currently <6.1.0).
+    ignore:
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
     groups:
       development-dependencies:
         patterns:

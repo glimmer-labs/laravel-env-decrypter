@@ -43,7 +43,7 @@
     "eslint": "^10",
     "prettier": "^3",
     "tsx": "^4",
-    "typescript": "^5.9",
+    "typescript": "^6.0",
     "typescript-eslint": "^8"
   }
 }
