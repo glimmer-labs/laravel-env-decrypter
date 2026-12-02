@@ -39,11 +39,11 @@
   },
   "devDependencies": {
     "@eslint/js": "^10",
-    "@types/node": "^26",
+    "@types/node": "^24",
     "eslint": "^10",
     "prettier": "^3",
     "tsx": "^4",
-    "typescript": "^7.0",
+    "typescript": "^6.0",
     "typescript-eslint": "^8"
   }
 }
