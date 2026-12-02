@@ -1,0 +1,63 @@
+name: Action smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  decrypt:
+    name: Run the action end to end
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # The key and payload below are public test fixtures. They decrypt to
+      # tests/stubs/.env.original, which contains no real secrets.
+      - name: Decrypt a fixture through action.yml
+        id: decrypt
+        uses: ./
+        with:
+          env_key: base64:vEuO2aXt5u6YzPLbXj5pRCbP+8oZSPQDVgA74kYC5Os=
+          encrypted_file: tests/stubs/.env.encrypted.aes-256-cbc
+          output_file: ${{ runner.temp }}/smoke/.env
+
+      - name: Compare byte-for-byte
+        env:
+          ENV_PATH: ${{ steps.decrypt.outputs.env_path }}
+        run: cmp "$ENV_PATH" tests/stubs/.env.original
+
+      - name: Check file permissions
+        env:
+          ENV_PATH: ${{ steps.decrypt.outputs.env_path }}
+        run: test "$(stat -c %a "$ENV_PATH")" = "600"
+
+      - name: Verify a GCM key without writing a file
+        uses: ./
+        with:
+          env_key: base64:vEuO2aXt5u6YzPLbXj5pRCbP+8oZSPQDVgA74kYC5Os=
+          cipher: aes-256-gcm
+          encrypted_file: tests/stubs/.env.encrypted.aes-256-gcm
+          verify_only: 'true'

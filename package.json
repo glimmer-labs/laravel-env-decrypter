@@ -1,24 +1,49 @@
 {
   "name": "laravel-env-decrypter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "GitHub Action that decrypts Laravel encrypted env files using Node.js crypto",
   "license": "MIT",
+  "author": "Haruki1707",
   "type": "module",
   "main": "dist/index.js",
   "files": [
     "dist"
   ],
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glimmer-labs/laravel-env-decrypter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/glimmer-labs/laravel-env-decrypter/issues"
+  },
+  "homepage": "https://github.com/glimmer-labs/laravel-env-decrypter#readme",
+  "keywords": [
+    "github-action",
+    "laravel",
+    "env",
+    "decrypt",
+    "secrets"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "tsx tests/decrypt.test.ts"
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
   },
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
-    "@types/node": "^22.9.3",
-    "tsx": "^4.7.0",
-    "typescript": "^5.4.0"
+    "@eslint/js": "^10",
+    "@types/node": "^24",
+    "eslint": "^10",
+    "prettier": "^3",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "typescript-eslint": "^8"
   }
 }

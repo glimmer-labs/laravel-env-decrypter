@@ -8,25 +8,33 @@ branding:
 
 inputs:
   env_key:
-    description: "Laravel `ENV_KEY` value (include `base64:` prefix)."
+    description: 'Laravel `ENV_KEY` value, including the `base64:` prefix.'
     required: true
   cipher:
-    description: "Cipher to use (aes-256-cbc default)."
+    description: 'Cipher used by `php artisan env:encrypt` (aes-256-cbc default).'
     required: false
-    default: "aes-256-cbc"
+    default: 'aes-256-cbc'
   encrypted_file:
-    description: "Path to the encrypted JSON file."
+    description: 'Path to the encrypted payload produced by `php artisan env:encrypt`.'
     required: false
-    default: ".env.encrypted"
+    default: '.env.encrypted'
   output_file:
-    description: "Path to write the decrypted .env file."
+    description: 'Path to write the decrypted `.env` file. Written with 0600 permissions.'
     required: false
-    default: ".env"
+    default: '.env'
+  verify_only:
+    description: 'Validate the key, MAC/tag and payload without writing `output_file`.'
+    required: false
+    default: 'false'
+  expect_sha256:
+    description: 'Optional SHA-256 of the decrypted contents; fails the step when it does not match.'
+    required: false
+    default: ''
 
 outputs:
   env_path:
-    description: "Path to the decrypted .env file produced by the action."
+    description: 'Absolute path to the decrypted `.env` file. Not set when `verify_only` is true.'
 
 runs:
-  using: "node24"
-  main: "dist/index.js"
+  using: 'node24'
+  main: 'dist/index.js'

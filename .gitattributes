@@ -1,2 +1,10 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Auto-detect text files and normalise them to LF.
+* text=auto eol=lf
+
+# The expected plaintext is checked out with CRLF everywhere, because that is
+# exactly what Laravel encrypted. Pinning it keeps the byte-exact tests
+# deterministic across platforms.
+tests/stubs/.env.original text eol=crlf
+
+# The encrypted payloads must never be normalised.
+tests/stubs/.env.encrypted* -text
